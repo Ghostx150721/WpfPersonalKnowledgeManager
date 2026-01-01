@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="PKM.Wpf.Views.NotesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Root container -->
+    <Grid Background="{DynamicResource AppBackground}">
+
+        <!-- Global styles for this view -->
+        <Grid.Resources>
+            <Style TargetType="TextBlock">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource AppForeground}" />
+            </Style>
+
+            <Style TargetType="TextBox">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource AppForeground}" />
+                <Setter Property="Background"
+                        Value="{DynamicResource AppBackground}" />
+                <Setter Property="BorderBrush"
+                        Value="{DynamicResource AccentBrush}" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource AppForeground}" />
+            </Style>
+        </Grid.Resources>
+
+        <!-- Layout -->
+        <DockPanel>
+
+            <!-- Toolbar -->
+            <StackPanel Orientation="Horizontal"
+                        DockPanel.Dock="Top"
+                        Margin="5">
+                <Button Content="Add"
+                        Command="{Binding AddNoteCommand}"
+                        Margin="0,0,5,0"/>
+
+                <Button Content="Delete"
+                        Command="{Binding DeleteNoteCommand}"/>
+            </StackPanel>
+
+            <!-- Main content -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Notes list -->
+                <ListBox ItemsSource="{Binding Notes}"
+                         SelectedItem="{Binding SelectedNote}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Title}"
+                                       Padding="8"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Editor -->
+                <Grid Grid.Column="1" Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBox Text="{Binding SelectedNote.Title, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="18"
+                             Margin="0,0,0,10"/>
+
+                    <TextBox Grid.Row="1"
+                             Text="{Binding SelectedNote.Content, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                </Grid>
+            </Grid>
+
+        </DockPanel>
+    </Grid>
+</UserControl>

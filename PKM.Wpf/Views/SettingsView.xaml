@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="PKM.Wpf.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <StackPanel Margin="20">
+        <TextBlock Text="Theme"
+                   FontSize="18"
+                   Margin="0,0,0,10"/>
+
+        <Button Content="Light"
+                Command="{Binding LightThemeCommand}"
+                Margin="0,0,0,5"/>
+
+        <Button Content="Dark"
+                Command="{Binding DarkThemeCommand}"/>
+    </StackPanel>
+</UserControl>

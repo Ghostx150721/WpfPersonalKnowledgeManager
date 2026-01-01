@@ -1,0 +1,59 @@
+﻿<Window x:Class="PKM.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Personal Knowledge Manager"
+        Width="1000"
+        Height="600"
+        Background="{DynamicResource AppBackground}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <StackPanel Background="{DynamicResource AppBackground}">
+            <TextBlock Text="PKM"
+                       FontSize="22"
+                       Margin="10"
+                       Foreground="{DynamicResource AppForeground}"/>
+
+            <Button Content="Notes"
+                    Command="{Binding ShowNotesCommand}"
+                    Style="{StaticResource NotesNavButtonStyle}"/>
+
+            <Button Content="Settings"
+                    Command="{Binding ShowSettingsCommand}"
+                    Style="{StaticResource SettingsNavButtonStyle}"/>
+        </StackPanel>
+
+        <!-- Main content -->
+        <ContentControl Grid.Column="1"
+                Content="{Binding CurrentViewModel}">
+
+            <ContentControl.Resources>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Opacity" Value="0"/>
+
+                    <Style.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation
+                                Storyboard.TargetProperty="Opacity"
+                                From="0"
+                                To="1"
+                                Duration="0:0:0.25"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Resources>
+
+        </ContentControl>
+
+
+    </Grid>
+</Window>
